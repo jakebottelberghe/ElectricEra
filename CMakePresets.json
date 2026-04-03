@@ -1,0 +1,148 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "description": "The base configuration that sets up the output directories and project generator.",
+            "hidden": true,
+            "name": "BaseConfigurarion",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/CMake/Build/${presetName}",
+            "installDir": "${sourceDir}/CMake/Install/${presetName}",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "FETCHCONTENT_BASE_DIR": "${sourceDir}/CMake/Dependencies",
+                "CMAKE_PREFIX_PATH": "${sourceDir}/CMake/Build/${presetName}",
+                "CMAKE_MODULE_PATH": "${sourceDir}/CMake",
+                "charger_lib_DIR": "${sourceDir}/CMake/Install/${presetName}/lib/cmake/charger_lib"
+            }
+        },
+        {
+            "description": "MSVC build base configuration.",
+            "hidden": true,
+            "inherits": "BaseConfigurarion",
+            "name": "MSVCBase",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "cl.exe",
+                "CMAKE_CXX_COMPILER": "cl.exe"
+            },
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            }
+        },
+        {
+            "description": "Clang build base configuration.",
+            "hidden": true,
+            "inherits": "BaseConfigurarion",
+            "name": "ClangBase",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++"
+            }
+        },
+        {
+            "description": "GCC build base configuration.",
+            "hidden": true,
+            "inherits": "BaseConfigurarion",
+            "name": "GCCBase",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "gcc",
+                "CMAKE_CXX_COMPILER": "g++"
+            }
+        },
+        {
+            "description": "Clang Release.",
+            "inherits": "ClangBase",
+            "name": "Clang-Release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "description": "Clang debug.",
+            "inherits": "ClangBase",
+            "name": "Clang-Debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "description": "GCC Release.",
+            "inherits": "GCCBase",
+            "name": "GCC-Release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "description": "GCC Debug.",
+            "inherits": "GCCBase",
+            "name": "GCC-Debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "description": "MSVC Release.",
+            "inherits": "MSVCBase",
+            "name": "MSVC-Release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "description": "MSVC debug.",
+            "inherits": "MSVCBase",
+            "name": "MSVC-Debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "BaseBuild",
+            "hidden":true,
+            "cleanFirst": true,
+            "jobs": 5,
+            "verbose": true
+        },
+        {
+            "name": "Clang-Release",
+            "inherits": "BaseBuild",
+            "hidden":false,
+            "configurePreset": "Clang-Release"
+        },
+        {
+            "name": "Clang-Debug",
+            "inherits": "BaseBuild",
+            "hidden":false,
+            "configurePreset": "Clang-Debug"
+        },
+        {
+            "name": "GCC-Release",
+            "inherits": "BaseBuild",
+            "hidden":false,
+            "configurePreset": "GCC-Release"
+        },
+        {
+            "name": "GCC-Debug",
+            "inherits": "BaseBuild",
+            "hidden":false,
+            "configurePreset": "GCC-Debug"
+        },
+        {
+            "name": "MSVC-Release",
+            "inherits": "BaseBuild",
+            "hidden":false,
+            "configurePreset": "MSVC-Release"
+        },
+        {
+            "name": "MSVC-Debug",
+            "inherits": "BaseBuild",
+            "hidden":false,
+            "configurePreset": "MSVC-Debug"
+        }
+    ]
+}
